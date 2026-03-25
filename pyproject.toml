@@ -1,0 +1,11 @@
+[project]
+name = "concurrency-parallelism"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "asyncio>=4.0.0",
+    "black>=26.3.1",
+    "isort>=8.0.1",
+]
