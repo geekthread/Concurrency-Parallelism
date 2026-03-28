@@ -56,14 +56,14 @@ import time
 def make_tea():
     """Simulate making tea — an I/O-bound task that takes 2 seconds."""
     print("Boiling water...")
-    time.sleep(2)   # Simulates waiting (e.g., for a kettle / network response)
+    time.sleep(2)  # Simulates waiting (e.g., for a kettle / network response)
     print("Tea is ready!")
 
 
 def make_toast():
     """Simulate making toast — an I/O-bound task that takes 3 seconds."""
     print("Toasting bread...")
-    time.sleep(3)   # Simulates waiting (e.g., for a toaster / file write)
+    time.sleep(3)  # Simulates waiting (e.g., for a toaster / file write)
     print("Toast is ready!")
 
 

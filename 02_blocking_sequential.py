@@ -49,7 +49,7 @@ import time
 def fetch_data():
     """Simulate a blocking network request that takes 2 seconds."""
     print("Fetching...")
-    time.sleep(2)   # Blocks the entire program — nothing else runs here
+    time.sleep(2)  # Blocks the entire program — nothing else runs here
     print("Done!")
 
 

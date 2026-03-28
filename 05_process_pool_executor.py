@@ -99,4 +99,4 @@ if __name__ == "__main__":
         # Results are returned as a lazy iterator in input order.
         results = executor.map(square, numbers)
 
-    print(list(results))   # [1, 4, 9, 16, 25]
+    print(list(results))  # [1, 4, 9, 16, 25]

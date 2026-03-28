@@ -183,20 +183,6 @@ How `await` hands control back to the loop (cooperative switching):
 import asyncio
 
 
-async def make_tea():
-    """Non-blocking tea preparation — yields control while waiting."""
-    print("Boiling water...")
-    await asyncio.sleep(2)   # Suspends this coroutine; event loop runs others
-    print("Tea is ready!")
-
-
-async def make_toast():
-    """Non-blocking toast preparation — yields control while waiting."""
-    print("Toasting bread...")
-    await asyncio.sleep(3)   # Suspends this coroutine; event loop runs others
-    print("Toast is ready!")
-
-
 async def main():
     """
     Run make_tea and make_toast concurrently using gather().
@@ -213,6 +199,23 @@ async def main():
         make_tea(),
         make_toast(),
     )
+    
+
+async def make_tea():
+    """Non-blocking tea preparation — yields control while waiting."""
+    print("Boiling water...")
+    await asyncio.sleep(2)  # Suspends this coroutine; event loop runs others
+    print("Tea is ready!")
+
+
+async def make_toast():
+    """Non-blocking toast preparation — yields control while waiting."""
+    print("Toasting bread...")
+    await asyncio.sleep(3)  # Suspends this coroutine; event loop runs others
+    print("Toast is ready!")
+
+
+
 
 
 # asyncio.run() is the standard entry point for async programs in Python 3.7+.
@@ -222,6 +225,7 @@ asyncio.run(main())
 
 # --- Demonstrating the coroutine type ---
 
+
 async def check_coroutine_type():
     """
     Shows the difference between calling and awaiting an async function.
@@ -229,11 +233,11 @@ async def check_coroutine_type():
     make_tea()        → returns a coroutine object (not yet executed)
     await make_tea()  → executes the coroutine and returns its result (None)
     """
-    result = make_tea()            # Coroutine object — nothing runs yet
-    print(type(result))            # <class 'coroutine'>
+    result = make_tea()  # Coroutine object — nothing runs yet
+    print(type(result))  # <class 'coroutine'>
 
-    returned = await make_tea()    # Now it runs; make_tea() returns None
-    print(type(returned))          # <class 'NoneType'>
+    returned = await make_tea()  # Now it runs; make_tea() returns None
+    print(type(returned))  # <class 'NoneType'>
 
 
 asyncio.run(check_coroutine_type())
